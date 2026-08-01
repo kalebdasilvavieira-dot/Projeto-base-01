@@ -1,0 +1,284 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:#0d1117;
+color:#fff;
+overflow-x:hidden;
+}
+
+/* MENU */
+
+.header{
+    position:fixed;
+    top:15px;
+    left:50%;
+    transform:translateX(-50%);
+    width:95%;
+    max-width:1200px;
+    padding:18px 35px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(15,15,20,.55);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,.35);
+
+    z-index:1000;
+
+    transition:.4s;
+}
+
+.logo{
+    font-size:30px;
+    color:#ff4d88;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.logo:hover{
+    transform:scale(1.15) rotate(-8deg);
+    text-shadow:0 0 15px rgba(255,77,136,.7);
+}
+
+.header nav{
+display:flex;
+gap:25px;
+}
+
+.header a{
+    position:relative;
+    color:#fff;
+    text-decoration:none;
+    font-size:17px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.header a:hover{
+    color:#ff4d88;
+}
+
+.header a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0;
+    height:2px;
+    background:#ff4d88;
+    border-radius:20px;
+    transition:.3s;
+}
+
+.header a:hover::after{
+    width:100%;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background:url("../imagem/0102.png") center/cover no-repeat;
+display:flex;
+justify-content:center;
+align-items:flex-start;
+padding-top:170px;
+position:relative;
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.55);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+text-align:center;
+padding:40px;
+max-width:700px;
+}
+
+.hero h1{
+font-size:56px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:19px;
+line-height:1.8;
+opacity:.9;
+margin-bottom:35px;
+}
+
+button{
+padding:16px 40px;
+border:none;
+border-radius:40px;
+background:#ff4d7a;
+color:white;
+font-size:17px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 30px rgba(255,77,122,.4);
+}
+
+/* SEÇÕES */
+
+section{
+    padding:120px 8%;
+    scroll-margin-top:120px;
+}
+
+h2{
+font-size:42px;
+text-align:center;
+margin-bottom:50px;
+}
+
+/* GALERIA */
+
+#galeria{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+#gallery img{
+width:100%;
+height:360px;
+object-fit:cover;
+border-radius:22px;
+transition:.4s;
+cursor:pointer;
+}
+
+#gallery img:hover{
+transform:scale(1.05);
+}
+
+/* CARTA */
+
+.letter{
+max-width:850px;
+margin:auto;
+background:#161b22;
+padding:45px;
+border-radius:25px;
+line-height:2;
+font-size:18px;
+}
+
+/* FINAL */
+
+#final{
+    text-align:center;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:80px 20px;
+}
+
+#restart{
+margin-top:30px;
+}
+.hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+}
+
+.heart{
+    position:absolute;
+    color:rgba(255,70,120,.15);
+    font-size:18px;
+    animation:subir linear forwards;
+}
+
+@keyframes subir{
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    15%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+/* LOADING */
+
+#loading{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:#0d1117;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+    transition:opacity .6s;
+}
+
+#loading.hide{
+    opacity:0;
+    pointer-events:none;
+}
+
+.heart-loader{
+    font-size:70px;
+    animation:pulse 1.2s infinite;
+}
+
+#loading p{
+    margin-top:15px;
+    color:#fff;
+    font-size:18px;
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.25);
+    }
+}
+#contador{
+    margin:20px 0;
+    font-size:20px;
+    font-weight:bold;
+    color:#ff4d88;
+    text-align:center;
+}
